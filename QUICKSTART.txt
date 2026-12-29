@@ -1,0 +1,47 @@
+FOLIO 1.1.3  |  PDF MERGER  |  Windows 10/11 x64
+
+GETTING STARTED
+
+1. Extract the portable ZIP to a writable local folder, such as D:\Folio.
+   The GitHub edition unpacks its bundled runtime on first launch.
+2. Double-click Start.bat and keep the console window open. The portable edition
+   includes Python and its dependencies. No downloads, uv or system-wide
+   installation are required. The launcher creates a local .venv folder and
+   updates its path when you move the app. To reset the portable environment,
+   close Folio, delete only its .venv folder and run Start.bat again.
+3. Click Add PDFs or Add folder. Folio skips subfolders and sorts each batch
+   by the numbers in the filenames. Review the list from top to bottom.
+   Turn on Show thumbnails to preview the first page of each PDF.
+   Hold Shift or Ctrl to select multiple rows and drag them to the green line.
+4. For a computer with 32 GB of RAM, start with the 8 GiB worker limit.
+   Once you have at least two PDFs, click Merge & save in the bottom-left
+   corner. Choose a new filename. Folio protects existing files.
+   Leave all input files unchanged until the merge finishes.
+5. After Folio verifies the page count, click Open folder. Inspect the pages
+   where one document ends and the next begins.
+
+DISK SPACE AND MEMORY
+
+Use a local NTFS drive. FAT32 cannot store a file of 4 GiB or more.
+Allow the total size of the input files plus 10-20% extra free space.
+Folio writes a temporary .part file in the destination folder and renames
+it after verification. The progress bar estimates work from bytes written.
+Cancel removes the temporary output. After a power failure, close Folio
+before deleting any leftover .folio-*.part files.
+
+The merge worker uses pikepdf.Job and qpdf to preserve image streams without
+rendering pages. Document structure, object count and page complexity affect
+memory use. The Windows memory limit applies to the merge worker and excludes
+the interface and Windows file cache. If a merge reaches the limit and you
+have enough free memory, try 12 GiB. If an input PDF is damaged, repair a copy
+before trying again.
+
+LIMITATIONS
+
+Folio is designed for static PDFs such as photo books. Encrypted PDFs are
+unsupported. Bookmarks, attachments, forms, internal links, accessibility
+tags and metadata may be lost. Digital signatures do not carry over.
+Verification checks whether the output opens and has the expected page count.
+Keep your original documents.
+
+See LICENSE and THIRD_PARTY_NOTICES.md for license information.
